@@ -1,0 +1,123 @@
+package br.com.alura.exercicios;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+
+
+public class Main {
+        public static void main(String[] args) {
+            //1 - Dada a lista de números inteiros abaixo,
+            // filtre apenas os números pares e imprima-os.
+
+            List<Integer> numeros = Arrays.asList(1, 2, 3, 4, 5, 6);
+            numeros.stream()
+                    .filter(p -> (p % 2 == 0))
+                    .forEach(System.out::println);
+
+//2 - Dada a lista de strings abaixo,
+// converta todas para letras maiúsculas e imprima-as.
+
+            List<String> palavras = Arrays.asList("java", "stream", "lambda");
+            palavras.stream()
+                    .map(q -> q.toUpperCase())
+                    .forEach(System.out::println);
+
+// 3 - Dada a lista de números inteiros abaixo, filtre os números ímpares,
+// multiplique cada um por 2 e colete os resultados em uma nova lista.
+
+            List<Integer> numero = Arrays.asList(1, 2, 3, 4, 5, 6);
+            numero.stream()
+                    .filter(r -> (r % 2 != 0))
+                    .map(r -> (r * 2))
+                    .toList()
+                    .forEach(System.out::println);
+
+//4 - Dada a lista de strings abaixo, remova as duplicatas
+// (palavras que aparecem mais de uma vez) e imprima o resultado.
+
+            List<String> palavra = Arrays.asList("apple", "banana", "apple", "orange", "banana");
+            palavra.stream()
+                    .distinct()
+                    .forEach(System.out::println);
+
+// 5 - Dada a lista de sublistas de números inteiros abaixo,
+// extraia todos os números primos em uma única lista e os ordene em ordem crescente.
+
+            List<List<Integer>> listaDeNumeros = Arrays.asList(
+                    Arrays.asList(1, 2, 3, 4),
+                    Arrays.asList(5, 6, 7, 8),
+                    Arrays.asList(9, 10, 11, 12)
+            );
+            listaDeNumeros.stream()
+                    .flatMap(List::stream)
+                    .filter(c -> {
+                        if (c <= 1 ) {return false;};
+                    for (int i = 2; i <= Math.sqrt(c);i++){
+                        if (c % i == 0) {
+                            return false;
+                                 }
+            }return true;})
+                    .sorted()
+                    .forEach(System.out::println);
+
+// 6 - Dado um objeto br.com.alura.exercicios.Pessoa com os campos nome e idade,
+// filtre as pessoas com mais de 18 anos, extraia os nomes e imprima-os
+// em ordem alfabética. A classe br.com.alura.exercicios.Pessoa está definida abaixo.
+//
+            List<Pessoa> pessoas = Arrays.asList(
+                    new Pessoa("Alice", 22),
+                    new Pessoa("Bob", 17),
+                    new Pessoa("Charlie", 19)
+            );
+        pessoas.stream()
+                .filter(a -> (a.getIdade() > 18))
+                .sorted(Comparator.comparing(Pessoa::getNome))
+                .forEach(System.out::println);
+
+// 7 - Você tem uma lista de objetos do tipo br.com.alura.exercicios.Produto, onde cada produto possui
+// os atributos nome (String), preco (double) e categoria (String).
+// Filtre todos os produtos da categoria "Eletrônicos" com preço menor que R$ 1000,
+// ordene-os pelo preço em ordem crescente e colete o resultado em uma nova lista.
+
+            List<Produto> produtos = Arrays.asList(
+                    new Produto("Smartphone", 800.0, "Eletrônicos"),
+                    new Produto("Notebook", 1500.0, "Eletrônicos"),
+                    new Produto("Teclado", 200.0, "Eletrônicos"),
+                    new Produto("Cadeira", 300.0, "Móveis"),
+                    new Produto("Monitor", 900.0, "Eletrônicos"),
+                    new Produto("Mesa", 700.0, "Móveis")
+            );
+
+            produtos.stream()
+                    .filter(b -> (b.getCategoria().equals("Eletrônicos")))
+                    .filter(c -> c.getPreco() < 1000.00)
+                    .sorted(Comparator.comparing(Produto::getPreco))
+                    .forEach(System.out::println);
+
+
+            List<Produto> prod = Arrays.asList(
+                    new Produto("Smartphone", 800.0, "Eletrônicos"),
+                    new Produto("Notebook", 1500.0, "Eletrônicos"),
+                    new Produto("Teclado", 200.0, "Eletrônicos"),
+                    new Produto("Cadeira", 300.0, "Móveis"),
+                    new Produto("Monitor", 900.0, "Eletrônicos"),
+                    new Produto("Mesa", 700.0, "Móveis")
+            );
+
+            //8 - Tomando o mesmo código do exercício anterior como base, modifique o
+            // código para que a saída mostre apenas os três produtos mais baratos da
+            // categoria "Eletrônicos".
+
+            prod.stream()
+                    .filter(b -> (b.getCategoria().equals("Eletrônicos")))
+                    .sorted(Comparator.comparing(Produto::getPreco))
+                    .limit(3)
+                    .toList()
+                    .forEach(System.out::println);
+
+        }
+    }
+
+
+
